@@ -11,7 +11,7 @@ import { TreeNode } from '@/types';
 import { ChevronRightIcon, FileIcon, FolderIcon } from 'lucide-react';
 
 export const FileTree = () => {
-  const { repoTree } = useRepoStore();
+  const { repoTree, selectedFile, setSelectedFile } = useRepoStore();
 
   const renderItem = (fileItem: TreeNode) => {
     if ('children' in fileItem) {
@@ -41,9 +41,9 @@ export const FileTree = () => {
       );
     }
     return (
-      <DTooltip content={fileItem.name}>
+      <DTooltip key={fileItem.name} content={fileItem.name}>
         <Button
-          key={fileItem.name}
+          onClick={() => setSelectedFile(fileItem)}
           variant="link"
           size="sm"
           className="text-foreground w-full justify-start gap-2"

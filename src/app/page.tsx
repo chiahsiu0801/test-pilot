@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Sidebar } from '@/components/views/Home/Sidebar/Sidebar';
+import { TextEditor } from '@/components/views/Home/TextEditor/TextEditor';
 import useRepoStore from '@/store/repoStore';
 import { TreeNode } from '@/types';
 
@@ -41,6 +42,7 @@ export default function Home() {
       </header>
       <div className="flex h-[calc(100vh-72px)]">
         <Sidebar />
+        <TextEditor />
       </div>
     </main>
   );
